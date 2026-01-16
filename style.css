@@ -1,0 +1,187 @@
+/* Yazı Tipi ve Genel Stil */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f8f9fa; 
+    color: #343a40; 
+    font-size: 16px; 
+}
+
+header {
+    background-color: #6a11cb;
+    background-image: linear-gradient(to right, #2575fc, #6a11cb); /* Mor Gradient */
+    color: white;
+    padding: 25px 0;
+    text-align: center;
+    margin-bottom: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+h1 {
+    margin: 0;
+    font-size: 2.5em; 
+    font-weight: 700;
+}
+
+h2 {
+    color: #6a11cb; 
+    border-bottom: 3px solid #dee2e6;
+    padding-bottom: 8px;
+    margin-top: 0;
+    font-weight: 600;
+    font-size: 1.5em; 
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.panel {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s;
+}
+
+.settings-panel {
+    flex: 1 1 100%;
+}
+
+.concurrent-panel {
+    flex: 1 1 100%;
+    background-color: #fff0f0; /* Çakışma Paneli Zemin */
+    border: 1px solid #ff6b6b;
+    padding: 20px;
+}
+
+.concurrent-panel h2 {
+    color: #ff6b6b;
+    border-bottom-color: #ff6b6b;
+}
+
+.simulation-area {
+    display: flex;
+    gap: 30px;
+    flex: 1 1 700px; 
+}
+
+.node-panel {
+    flex: 1;
+    border: 1px solid #e9ecef;
+    transition: transform 0.3s;
+}
+
+/* Düğüm Renklendirmeleri */
+.node-panel.primary {
+    border-left: 6px solid #ff6b6b; /* Düğüm 1 Vurgusu: Canlı Kırmızı */
+}
+
+.node-panel.secondary {
+    border-left: 6px solid #4ecdc4; /* Düğüm 2 Vurgusu: Turkuaz */
+}
+
+.node-panel:hover {
+    transform: translateY(-5px); /* Hafif yukarı kayma efekti */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.node-panel input, .settings-panel select, .settings-panel input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 1em;
+}
+
+/* Tek Düğme Stili (Concurrent) */
+.concurrent-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: #ff6b6b; /* Canlı Kırmızı Buton */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1.2em !important;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.concurrent-btn:hover {
+    background-color: #ff4757;
+}
+
+.concurrent-btn:active {
+    background-color: #e63946;
+    transform: scale(0.98); 
+}
+
+
+/* Düğüm İçindeki Bireysel Butonlar */
+.node-panel button {
+    width: 100%;
+    padding: 15px;
+    background-color: #6a11cb; /* Mor */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1.1em;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.node-panel button:hover {
+    background-color: #560ca9;
+}
+
+.node-panel button:active {
+    background-color: #430a84;
+    transform: scale(0.98); 
+}
+
+.status-panel {
+    flex: 1 1 100%;
+}
+
+#dataStoreStatus {
+    background: #f1f3f5; 
+    padding: 20px;
+    border-radius: 6px;
+    white-space: pre-wrap;
+    overflow-x: auto;
+    font-family: monospace;
+    font-size: 0.95em;
+    border: 1px solid #e9ecef;
+}
+
+#log {
+    list-style: none;
+    padding: 0;
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+    background-color: #ffffff;
+}
+
+#log li {
+    padding: 10px 15px;
+    border-bottom: 1px dotted #e0e0e0;
+    font-size: 0.95em;
+}
+
+#log li:first-child {
+    font-weight: 600;
+    color: #ff6b6b; /* En son olayı canlı kırmızıyla vurgula */
+    background-color: #fff0f0; 
+}

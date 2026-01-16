@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dağıtık Çakışma Simülatörü</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Dağıtık KV Çakışma Simülatörü 🚀</h1>
+    </header>
+
+    <div class="container">
+        
+        <div class="panel settings-panel">
+            <h2>⚙️ Ayarlar</h2>
+            <div class="setting-item">
+                <label for="strategy">Çözümleme Stratejisi:</label>
+                <select id="strategy">
+                    <option value="VectorClock">Vektör Saatleri</option>
+                    <option value="LWW">Son Yazan Kazanır (LWW)</option>
+                </select>
+            </div>
+            <div class="setting-item">
+                <label for="delay">İletişim Gecikmesi (ms):</label>
+                <input type="number" id="delay" value="500" min="0">
+            </div>
+        </div>
+
+        <div class="panel concurrent-panel">
+            <h2>🔥 Çakışmayı Garanti Et</h2>
+            <button onclick="sendConcurrentUpdate()" class="concurrent-btn">
+                Aynı Anda Düğüm 1 ve Düğüm 2 Güncellemesi Gönder
+            </button>
+            <p style="font-size:0.9em; margin-top:10px; color:#555;">(Vektör Saatleri modunda çakışmayı test etmek için kullanılır.)</p>
+        </div>
+        <div class="simulation-area">
+            <div id="node1" class="panel node-panel primary">
+                <h3>Düğüm 1 🔴</h3>
+                <input type="text" placeholder="Anahtar (Örn: isim)" id="key1" value="urun">
+                <input type="text" placeholder="Değer (Örn: Kırmızı)" id="value1" value="Kirmizi">
+                <button onclick="sendUpdate('node1')">Güncelleme Gönder</button>
+            </div>
+            
+            <div id="node2" class="panel node-panel secondary">
+                <h3>Düğüm 2 🔵</h3>
+                <input type="text" placeholder="Anahtar (Örn: isim)" id="key2" value="urun">
+                <input type="text" placeholder="Değer (Örn: Mavi)" id="value2" value="Mavi">
+                <button onclick="sendUpdate('node2')">Güncelleme Gönder</button>
+            </div>
+        </div>
+        
+        <div class="panel status-panel">
+            <h2>Veri Deposu Durumu (Merkezi) 💾</h2>
+            <pre id="dataStoreStatus">{}</pre>
+            <h2>Olay Günlüğü 📋</h2>
+            <ul id="log"></ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
